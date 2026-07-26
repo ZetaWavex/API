@@ -8,7 +8,7 @@
   "preview_urls": true,
   "routes": [
     {
-      "pattern": "bm-api.zztxer.dpdns.org/*",
+      "pattern": "bm-api.zztxer.dpdns.org",
       "custom_domain": true
     }
   ],
