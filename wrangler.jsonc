@@ -1,11 +1,14 @@
 {
-  "name": "api",
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bm-utf8-api",
   "main": "src/worker.js",
   "compatibility_date": "2026-07-26",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": true,
   "routes": [
     {
-      "pattern": "bm-api.zztxer.dpdns.org",
+      "pattern": "bm-api.zztxer.dpdns.org/*",
       "custom_domain": true
     }
   ],
