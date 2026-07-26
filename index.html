@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>调用 bm-api.zztxer.dpdns.org 远程API</title>
+</head>
+<body>
+<input id="input" placeholder="输入内容">
+<button onclick="runEncode()">编码tout</button>
+<button onclick="runDecode()">解码tin</button>
+<div id="output"></div>
+
+<script>
+const API_BASE = "https://bm-api.zztxer.dpdns.org";
+
+async function bmEncode(text) {
+    const res = await fetch(`${API_BASE}/tout?text=${encodeURIComponent(text)}`);
+    const json = await res.json();
+    if (json.code !== 200) throw new Error(json.msg);
+    return json.data;
+}
+async function bmDecode(hex) {
+    const res = await fetch(`${API_BASE}/tin?hex=${encodeURIComponent(hex)}`);
+    const json = await res.json();
+    if (json.code !== 200) throw new Error(json.msg);
+    return json.data;
+}
+
+async function runEncode() {
+    const val = document.getElementById("input").value;
+    try {
+        const r = await bmEncode(val);
+        document.getElementById("output").innerText = "编码结果：" + r;
+    } catch (e) {
+        document.getElementById("output").innerText = "错误：" + e.message;
+    }
+}
+async function runDecode() {
+    const val = document.getElementById("input").value;
+    try {
+        const r = await bmDecode(val);
+        document.getElementById("output").innerText = "解码结果：" + r;
+    } catch (e) {
+        document.getElementById("output").innerText = "错误：" + e.message;
+    }
+}
+</script>
+</body>
+</html>
